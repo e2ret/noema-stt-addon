@@ -1,0 +1,24 @@
+name: "NOEMA STT"
+version: "1.0.0"
+slug: "noema_stt"
+description: "Локальное распознавание русской речи (GigaAM v4) для Home Assistant по протоколу Wyoming"
+url: "https://github.com/e2ret/noema-stt-addon"
+image: "ghcr.io/e2ret/noema-stt-{arch}"
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+init: false
+ports:
+  10300/tcp: 10300
+ports_description:
+  10300/tcp: "Wyoming STT server"
+options:
+  model: "gigaam-v4-e2e-ctc"
+  quantization: "int8"
+  debug: false
+schema:
+  model: "list(gigaam-v4-e2e-ctc|gigaam-v4-e2e-rnnt|gigaam-v4-ctc|gigaam-v4-rnnt)"
+  quantization: "list(int8|fp32)"
+  debug: "bool"
