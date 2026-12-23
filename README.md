@@ -6,6 +6,7 @@
 - **Варианты моделей:** `gigaam-v4-e2e-ctc` (по умолчанию, быстрая, с пунктуацией), `gigaam-v4-e2e-rnnt`, `gigaam-v4-ctc`, `gigaam-v4-rnnt` (в `int8` или `fp32`).
 - **Полностью оффлайн:** веса скачиваются один раз при первом запуске в `/data/hf_cache` и сохраняются между обновлениями.
 - **Архитектура:** `amd64`, `aarch64`.
+- **Парный аддон для синтеза речи (TTS):** [**NOEMA TTS**](https://github.com/e2ret/noema-tts-addon) (голос на базе стека SberBoom / GigaEdge, Wyoming).
 
 ---
 
