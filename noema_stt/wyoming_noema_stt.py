@@ -43,11 +43,11 @@ class NoemaSttEventHandler(AsyncEventHandler):
             return True
 
         if Transcribe.is_type(event.type):
-            self._audio.clear()
+            self._audio = bytearray()
             return True
 
         if AudioStart.is_type(event.type):
-            self._audio.clear()
+            self._audio = bytearray()
             return True
 
         if AudioChunk.is_type(event.type):
@@ -62,7 +62,8 @@ class NoemaSttEventHandler(AsyncEventHandler):
 
             pcm_i16 = np.frombuffer(self._audio, dtype=np.int16)
             waveform = pcm_i16.astype(np.float32) / 32768.0
-            self._audio.clear()
+            del pcm_i16
+            self._audio = bytearray()
 
             try:
                 async with self.model_lock:
