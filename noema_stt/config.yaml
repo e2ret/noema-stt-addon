@@ -1,5 +1,5 @@
 name: "NOEMA STT"
-version: "1.0.1"
+version: "1.1.0"
 slug: "noema_stt"
 description: "Локальное распознавание русской речи (GigaAM v4) для Home Assistant по протоколу Wyoming"
 url: "https://github.com/e2ret/noema-stt-addon"
